@@ -27,7 +27,7 @@ Routes that return an HTML page that the user can interact with
 
 [MVP Feature List]: ./MVP-Features-List
 
-[User Stories and Acceptance Criteria]: ./User-Stories
+[User Stories and Acceptance Criteria]: ./User-Stories-and-Acceptance-Criteria
 
 [Database Schema]: ./Database-Schema
 
