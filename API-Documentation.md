@@ -18,7 +18,7 @@ Endpoints for the `Users` resource:
 
 - [Log In](#log-in) - `POST /api/auth/login`
 - [Sign Up](#sign-up) - `POST /api/auth/signup`
-- [Log Out](#log-out) - `DELETE /api/auth/logout`
+- [Log Out](#log-out) - `GET /api/auth/logout`
 - [Authenticate](#retrieve-single-user) - `GET /api/auth`
 - [Unauthorized](#retrieve-single-user) - `GET /api/auth/unauthorized`
 - [Retrieve All Users](#retrieve-single-user) - `GET /api/users`
@@ -71,17 +71,61 @@ HTTP-only auth cookie, and returns an error otherwise.
 
 _Logs out the current user_
 
-#### `DELETE /api/auth/logout`
+#### `GET /api/auth/logout`
 
 #### Returns
 
 Returns a [success message](#success-message).
 
+---
 
+### Authenticate
+
+_Authenticates a user_
+
+#### `GET /api/auth/`
+
+#### Path Parameters
+
+| Parameter | Type | Description      | Notes    |
+| :-------- | :--- | :--------------- | :------- |
+| `id`      | `ID` | `id` of the user | required |
+
+
+#### Returns
+
+Returns a [user object](#user-object) if successful, and returns an error
+otherwise.
+
+---
+
+### Unauthorized
+
+_Returns unauthorized JSON when flask-login authentication fails_
+
+#### `GET /api/auth/unauthorized`
+
+#### Returns
+
+Returns an unauthorized error message.
+
+---
+
+### Retrieve All Users
+
+_Returns all users stored in the database._
+
+#### `GET /api/users`
+
+#### Returns
+
+Returns an object of all users.
 
 ---
 
 ### Retrieve Single User
+
+_Returns user specified by id provided in URL_
 
 #### `GET /api/users/:id`
 
@@ -95,6 +139,22 @@ Returns a [success message](#success-message).
 
 Returns a [user object](#user-object) if successful, and returns an error
 otherwise.
+
+---
+
+### Retrieve Single User
+
+#### `GET /api/users/<int:id>`
+
+#### Path Parameters
+
+| Parameter | Type | Description      | Notes    |
+| :-------- | :--- | :--------------- | :------- |
+| `id`      | `ID` | `id` of the user | required |
+
+#### Returns
+
+Returns a [user object](#user-object)
 
 ---
 
