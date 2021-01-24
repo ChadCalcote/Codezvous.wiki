@@ -383,7 +383,7 @@ error otherwise.
 Endpoints for the `RSVPs` resource:
 
 - [RSVP for an Event](#rsvp-for-an-event) - `POST /api/events/:id/rsvps`
-- [Remove RSVP for an Chirp](#remove-rsvp-for-an-event) - `DELETE /api/events/:id/rsvps`
+- [Remove RSVP for an Event](#remove-rsvp-for-an-event) - `DELETE /api/events/:id/rsvps`
 
 ---
 
