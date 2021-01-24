@@ -260,52 +260,217 @@ error otherwise.
 
 ---
 
-## Likes
+## Events
 
-Endpoints for the `Likes` resource:
+Endpoints for the `Events` resource:
 
-- [Like a Chirp](#like-a-chirp) - `POST /api/chirps/:id/likes`
-- [Unlike a Chirp](#unlike-a-chirp) - `DELETE /api/chirps/:id/likes`
+- [Retrieve All Events](#retrieve-all-events) - `GET /api/events`
+- [Retrieve a Single Event](#retrieve-a-single-event) - `GET /api/events/:id`
+- [Create an Event](#create-an-event) - `POST /api/events`
+- [Edit an Event](#edit-an-event) - `PUT /api/events/:id`
+- [Delete an Event](#delete-an-event) - `DELETE /api/events/:id`
 
 ---
 
-### Like a Chirp
+### Retrieve All Events
 
-Creates a like between the current user and the specified chirp that the user
-has not liked yet and did not create, **requires authentication with a cookie**
+_Retrieves all the events_
 
-#### `POST /api/chirps/:id/likes`
+#### `GET /api/events`
+
+#### Returns
+
+Returns an array of [event object](#event-object)s if successful, and returns
+an error otherwise
+
+---
+
+### Retrieve a Single Event
+
+_Retrieves a single event with the specified id_
+
+#### `GET /api/events/:id`
+
+#### Path Parameters
+
+| Parameter | Type | Description                   | Notes    |
+| :-------- | :--- | :---------------------------- | :------- |
+| `id`      | `ID` | `id` of the event to retrieve | required |
+
+#### Returns
+
+Returns an [event object](#event-object) if successful, and returns an error
+otherwise.
+
+---
+
+### Create an Event
+
+_Create a new event_
+
+#### `POST /api/events`
+
+#### Body Parameters
+
+| Parameter        |        Type        | Description                               | Notes    |
+| :--------        | :----------------: | :---------------------------------------- | :------- |
+| `event_name`     |     `string`       | `event_name` of the event being created   | required |
+| `description`    |     `text`         | `description` of the event being created  | required |
+| `location`       |     `string`       | `location` of the event being created     | required |
+| `group_id`       |     `integer`      | `group_id` of the event being created     | required |
+| `start_time`     |     `datetime`     | `start_time` of the event being created   | required |
+| `end_time`       |     `datetime`     | `end_time` of the event being created     | required |
+
+#### Returns
+
+Returns the created [event object](#event-object) if successful, and returns an
+error otherwise.
+
+---
+
+### Edit an Event
+
+_Edits an existing event of that the current user is the leader of the group that is hosting the event, **requires authentication with a_
+_cookie**_
+
+#### `PUT /api/events/:id`
 
 #### Path Parameters
 
 | Parameter | Type | Description               | Notes    |
 | :-------- | :--- | :------------------------ | :------- |
-| `id`      | `ID` | `id` of the chirp to like | required |
+| `id`      | `ID` | `id` of the event to edit | required |
+
+#### Body Parameters
+
+| Parameter       |        Type        | Description                              | Notes    |
+| :--------       | :----------------: | :--------------------------------------- | :------- |
+| `event_name`     |     `string`       | `event_name` of the event being created   | required |
+| `description`    |     `text`         | `description` of the event being created  | required |
+| `location`       |     `string`       | `location` of the event being created     | required |
+| `group_id`       |     `integer`      | `group_id` of the event being created     | required |
+| `start_time`     |     `datetime`     | `start_time` of the event being created   | required |
+| `end_time`       |     `datetime`     | `end_time` of the event being created     | required |
 
 #### Returns
 
-Returns the chirp liked as a [chirp object](#chirp-object) with the `liked` key
-set to `true` if successful, and returns an error otherwise.
+Returns the edited [event object](#event-object) if successful, and returns an
+error otherwise.
 
 ---
 
-### Unlike a Chirp
+### Delete an Event
 
-Deletes a like between the current user and the specified chirp that the user
-has liked and did not create, **requires authentication with a cookie**
+_Deletes an existing event of that the current user is the leader of the group that is hosting the event, **requires authentication with a_
+_cookie**_
 
-#### `DELETE /api/chirps/:id/likes`
+#### `DELETE /api/events/:id`
 
 #### Path Parameters
 
 | Parameter | Type | Description                 | Notes    |
-| :-------- | :--- | :-------------------------- | :------- |
-| `id`      | `ID` | `id` of the chirp to unlike | required |
+| :-------- | :--- | :------------------------   | :------- |
+| `id`      | `ID` | `id` of the event to delete | required |
 
 #### Returns
 
-Returns the chirp unliked as a [chirp object](#chirp-object) with the `liked`
+Returns a [success message](#success-message) if successful, and returns an
+error otherwise.
+
+---
+
+## RSVPs
+
+Endpoints for the `RSVPs` resource:
+
+- [RSVP for an Event](#rsvp-for-an-event) - `POST /api/events/:id/rsvps`
+- [Remove RSVP for an Chirp](#remove-rsvp-for-an-event) - `DELETE /api/events/:id/rsvps`
+
+---
+
+### RSVP for an Event
+
+_Creates an rsvp between the current user and the specified event that the user_
+_has not rsvp'd for yet_
+
+#### `POST /api/events/:id/rsvps`
+
+#### Path Parameters
+
+| Parameter | Type | Description                    | Notes    |
+| :-------- | :--- | :------------------------      | :------- |
+| `id`      | `ID` | `id` of the event to rsvp for  | required |
+
+#### Returns
+
+Returns the rsvp as a [rsvp object](#rsvp-object) with the `attending` key
+set to `true` if successful, and returns an error otherwise.
+
+---
+
+### Remove RSVP from an Event
+
+_Deletes a RSVP between the current user and the specified event that the user_
+_has RSVP'd for previously_
+
+#### `DELETE /api/events/:id/rsvps`
+
+#### Path Parameters
+
+| Parameter | Type | Description                      | Notes    |
+| :-------- | :--- | :--------------------------      | :------- |
+| `id`      | `ID` | `id` of the event to delete rsvp | required |
+
+#### Returns
+
+Returns the rsvp as a [rsvp object](#rsvp-object) with the `attending`
 key set to `false` if successful, and returns an error otherwise.
+
+---
+
+## Comments
+
+Endpoints for the `Comments` resource:
+
+- [Comment on an Event](#comment-on-an-event) - `POST /api/events/:id/comments`
+- [Remove Comment for an Event](#remove-comment-for-an-event) - `DELETE /api/events/:id/comments`
+- [Edit a Comment for an Event](#edit-a-comment-for-an-event) - `PUT /api/events/:id/comments`
+
+---
+
+### Comment on an Event
+
+_Creates a comment from the current user on the specified event_
+
+#### `POST /api/events/:id/comments`
+
+#### Path Parameters
+
+| Parameter | Type | Description                     | Notes    |
+| :-------- | :--- | :------------------------       | :------- |
+| `id`      | `ID` | `id` of the event to comment on | required |
+
+#### Returns
+
+Returns the comment as a [comment object](#comment-object).
+
+---
+
+### Remove Comment from an Event
+
+_Deletes a Comment from the current user on the specified event_
+
+#### `DELETE /api/events/:id/comments`
+
+#### Path Parameters
+
+| Parameter | Type | Description                              | Notes    |
+| :-------- | :--- | :--------------------------              | :------- |
+| `id`      | `ID` | `id` of the event to delete comment from | required |
+
+#### Returns
+
+Returns the comment as a [comment object](#comment-object).
 
 ---
 
