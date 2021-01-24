@@ -44,7 +44,7 @@ _Logs an existing user into the application_
 #### Returns
 
 Returns a [current user object](#current-user-object) if successful and sets an
-HTTP-only auth cookie, and returns an error otherwise.
+HTTP-only auth cookie, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -65,7 +65,7 @@ _Creates a new user and logs them into the application_
 #### Returns
 
 Returns a [current user object](#current-user-object) if successful and sets an
-HTTP-only auth cookie, and returns an error otherwise.
+HTTP-only auth cookie, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -96,7 +96,7 @@ _Authenticates a user_
 
 #### Returns
 
-Returns a [current user object](#current-user-object) if successful, and returns an [unauthorized object](#unauthorized-object)
+Returns a [current user object](#current-user-object) if successful, and returns an [errors object](#errors-object)
 otherwise.
 
 ---
@@ -109,7 +109,7 @@ _Returns unauthorized JSON when flask-login authentication fails_
 
 #### Returns
 
-Returns an unauthorized error message.
+Returns an [errors object](#errors-object).
 
 ---
 
@@ -510,11 +510,11 @@ Returns the comment as a [comment object](#comment-object).
 }
 ```
 
-### Unauthorized Object
+### Errors Object
 
 ```json
 {
-  "errors": ['Unauthorized']
+  "errors": 'errors message here'
 }
 ```
 
