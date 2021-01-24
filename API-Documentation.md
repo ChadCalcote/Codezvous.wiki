@@ -232,25 +232,26 @@ _cookie**_
 | `description`   |     `text`         | `description` of the group being edited  | required |
 | `location`      |     `string`       | `location` of the group being edited     | required |
 | `leader_id`     |     `integer`      | `leader_id` of the group being edited    | required |
+
 #### Returns
 
-Returns the edited [chirp object](#chirp-object) if successful, and returns an
+Returns the edited [group object](#group-object) if successful, and returns an
 error otherwise.
 
 ---
 
-### Delete a Chirp
+### Delete a Group
 
-Deletes an existing chirp of the current user, **requires authentication with a
-cookie**
+_Deletes an existing group of that the current user is the leader of, **requires authentication with a_
+_cookie**_
 
-#### `DELETE /api/chirps/:id`
+#### `DELETE /api/groups/:id`
 
 #### Path Parameters
 
 | Parameter | Type | Description               | Notes    |
 | :-------- | :--- | :------------------------ | :------- |
-| `id`      | `ID` | `id` of the chirp to edit | required |
+| `id`      | `ID` | `id` of the group to edit | required |
 
 #### Returns
 
