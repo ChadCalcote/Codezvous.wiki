@@ -26,6 +26,7 @@ Endpoints for the `Users` resource:
 - [Retrieve All Users](#retrieve-all-users) - `GET /api/users`
 - [Retrieve Single User](#retrieve-single-user) - `GET /api/users/<int:id>`
 - [Retrieve User Groups](#retrieve-user-groups) - `GET /api/users/<int:id/groups>`
+- [Retrieve User Events](#retrieve-user-events) - `GET /api/users/<int:id/events>`
 
 ---
 
