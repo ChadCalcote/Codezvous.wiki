@@ -64,3 +64,30 @@
 
 - `user_id` references `Users` table as a `foreign key`
 - `event_id` references `Events` table as a `foreign key`
+
+## `Comments`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, foreign key          |
+| `event_id`        | integer   | not null, foreign key          |
+| `description`     | text      | not null                       |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+- `user_id` references `Users` table as a `foreign key`
+- `event_id` references `Events` table as a `foreign key`
+
+## `Users_Groups`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, foreign key          |
+| `group_id`        | integer   | not null, foreign key          |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+- `user_id` references `Users` table as a `foreign key`
+- `group_id` references `Groups` table as a `foreign key`
