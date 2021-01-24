@@ -1,7 +1,6 @@
 Welcome to the HaveYouMetJimmy wiki!
 
-!!! Work in Progress !!!
-"brief description here"
+An application designed for programmers to get away from their desks and connect with other developers at fun events!
 
 ## [MVP Feature List]
 
