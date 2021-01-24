@@ -43,7 +43,7 @@ accessing the database from the backend
 
 [Database Schema]: ./Database-Schema
 
-[Frontend Routes]: ./Frontend-Routes
+[Front End Routes]: ./Front-End-Routes
 
 [API Documentation]: ./Api-Documentation
 
