@@ -559,7 +559,7 @@ Returns a [success message](#success-message).
   "id": 87,
   "user_id": 41,
   "event_id": 23,
-  "description": "My favorite movie! Can't wait to meetup with everyone again."
+  "description": "My favorite movie! Can't wait to meetup with everyone again.",
   "createdAt": "2020-10-18T20:26:34.256Z",
   "updatedAt": "2020-10-18T20:26:34.256Z",
 }
