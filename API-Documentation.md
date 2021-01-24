@@ -76,6 +76,9 @@ _Logs out the current user_
 #### Returns
 
 Returns a [success message](#success-message).
+
+
+
 ---
 
 ### Retrieve Single User
