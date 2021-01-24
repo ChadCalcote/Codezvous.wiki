@@ -481,7 +481,7 @@ Returns the comment as a [comment object](#comment-object).
 {
   "id": 1,
   "username": "zagreus",
-  "email": "zagreus@bluebird.com"
+  "email": "zagreus@codezvous.com"
 }
 ```
 
@@ -490,7 +490,8 @@ Returns the comment as a [comment object](#comment-object).
 ```json
 {
   "id": 1,
-  "username": "zagreus"
+  "username": "zagreus".
+  "email": "zagreus@codezvous.com"
 }
 ```
 
