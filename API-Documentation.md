@@ -96,7 +96,7 @@ _Authenticates a user_
 
 #### Returns
 
-Returns a [user object](#user-object) if successful, and returns an error
+Returns a [current user object](#current-user-object) if successful, and returns an [unauthorized object](#unauthorized-object)
 otherwise.
 
 ---
@@ -507,6 +507,14 @@ Returns the comment as a [comment object](#comment-object).
 ```json
 {
   "message": "User logged out"
+}
+```
+
+### Unauthorized Object
+
+```json
+{
+  "errors": ['Unauthorized']
 }
 ```
 
