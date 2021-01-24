@@ -28,15 +28,15 @@ Endpoints for the `Users` resource:
 
 ### Log In
 
-Logs in an existing user
+_Logs an existing user into the application_
 
-#### `POST /api/session`
+#### `POST /api/auth/login`
 
 #### Body Parameters
 
 | Parameter    | Type     | Description                                  | Notes    |
 | :----------- | :------- | :------------------------------------------- | :------- |
-| `credential` | `string` | `username` or `email` of the user logging in | required |
+| `email`      | `string` | `email` of the user logging in               | required |
 | `password`   | `string` | `password` of the user logging in            | required |
 
 #### Returns
@@ -48,9 +48,9 @@ HTTP-only auth cookie, and returns an error otherwise.
 
 ### Sign Up
 
-Creates a new user
+_Creates a new user and logs them into the application_
 
-#### `POST /api/users`
+#### `POST /api/auth/signup`
 
 #### Body Parameters
 
@@ -59,7 +59,6 @@ Creates a new user
 | `username`        | `string` | Desired `username` of the new user  | required                     |
 | `email`           | `string` | Desired `email` of the new user     | required                     |
 | `password`        | `string` | Desired `password` of the new user  | required                     |
-| `confirmPassword` | `string` | Repeated `password` of the new user | required, same as `password` |
 
 #### Returns
 
@@ -70,15 +69,13 @@ HTTP-only auth cookie, and returns an error otherwise.
 
 ### Log Out
 
-Logs out the current user, **requires authentication with a cookie**
+_Logs out the current user_
 
-#### `DELETE /api/session`
+#### `DELETE /api/auth/logout`
 
 #### Returns
 
-Returns a [success message](#success-message) and remove the HTTP-only auth
-cookie if successful, and returns an error otherwise.
-
+Returns a [success message](#success-message).
 ---
 
 ### Retrieve Single User
