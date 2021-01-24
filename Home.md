@@ -23,8 +23,8 @@ _An application designed for programmers to get away from their desks and connec
 - API routes that return JSON and that will be used by the frontend routes for
 accessing the database from the backend
 
-## [Frontend Routes]
-- [Frontend Routes](https://github.com/ChadCalcote/Codezvous/wiki/Frontend-Routes)
+## [Front End Routes]
+- [Front End Routes](https://github.com/ChadCalcote/Codezvous/wiki/Front-End-Routes)
 
 - Routes that return an HTML page that the user can interact with
 
