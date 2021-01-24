@@ -77,7 +77,7 @@ _Logs out the current user_
 
 #### Returns
 
-Returns a [logged out](#logged-out-message).
+Returns a [logged out](#logged-out-message) message.
 
 ---
 
