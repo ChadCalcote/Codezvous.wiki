@@ -510,20 +510,57 @@ Returns a [success message](#success-message).
 }
 ```
 
-### Chirp Object
+### Group Object
 
 ```json
 {
   "id": 41,
-  "body": "Hello World!",
-  "authorId": 1,
+  "group_name": "Young Coders of Columbus",
+  "description": "We are a group of 25-35 year olds that represent the future of the tech industry of Columbus, Ohio.",
+  "location": "480 E Broad St, Columbus, OH 43215",
+  "leader_id": 1,
   "createdAt": "2020-10-18T20:26:34.256Z",
   "updatedAt": "2020-10-18T20:26:34.256Z",
-  "Author": {
-    "id": 1,
-    "username": "zagreus"
-  },
-  "numLikes": 24,
-  "liked": false
+}
+```
+
+### Event Object
+
+```json
+{
+  "id": 23,
+  "event_name": "Showing of The Social Network",
+  "description": "Come join us to watch The Social Network starring Jesse Eisenberg depicting Mark Zuckerberg and the triumphs and trials of starting Facebook",
+  "location": "275 Easton Town Center, Columbus, OH 43219",
+  "group_id": 41,
+  "start_time": 2021-04-12 12:05:00 America/Chicago
+  "end_time": 2021-04-12 14:50:00 America/Chicago,
+  "createdAt": "2020-10-18T20:26:34.256Z",
+  "updatedAt": "2020-10-18T20:26:34.256Z",
+}
+```
+
+### RSVP Object
+
+```json
+{
+  "id": 17,
+  "user_id": 41,
+  "event_id": 23,
+  "createdAt": "2020-10-18T20:26:34.256Z",
+  "updatedAt": "2020-10-18T20:26:34.256Z",
+}
+```
+
+### Comment Object
+
+```json
+{
+  "id": 87,
+  "user_id": 41,
+  "event_id": 23,
+  "description": "My favorite movie! Can't wait to meetup with everyone again."
+  "createdAt": "2020-10-18T20:26:34.256Z",
+  "updatedAt": "2020-10-18T20:26:34.256Z",
 }
 ```
