@@ -25,6 +25,7 @@ Endpoints for the `Users` resource:
 - [Unauthorized](#unauthorized) - `GET /api/auth/unauthorized`
 - [Retrieve All Users](#retrieve-all-users) - `GET /api/users`
 - [Retrieve Single User](#retrieve-single-user) - `GET /api/users/<int:id>`
+- [Retrieve User Groups](#retrieve-user-groups) - `GET /api/users/<int:id/groups>`
 
 ---
 
@@ -141,6 +142,42 @@ _Returns user specified by id provided in URL_
 
 Returns a [user object](#user-object).
 
+
+---
+
+### Retrieve User Groups
+
+_Returns groups specified by user id provided in URL_
+
+#### `GET /api/users/:id/groups`
+
+#### Path Parameters
+
+| Parameter | Type | Description      | Notes    |
+| :-------- | :--- | :--------------- | :------- |
+| `id`      | `ID` | `id` of the user | required |
+
+#### Returns
+
+Returns an array of [group object](#group-object)s.
+
+---
+
+### Retrieve User Events
+
+_Returns events specified by user id provided in URL_
+
+#### `GET /api/users/:id/events`
+
+#### Path Parameters
+
+| Parameter | Type | Description      | Notes    |
+| :-------- | :--- | :--------------- | :------- |
+| `id`      | `ID` | `id` of the user | required |
+
+#### Returns
+
+Returns an array of [event object](#event-object)s.
 
 ---
 
