@@ -31,6 +31,8 @@ accessing the database from the backend
 ## [Components]
 - [Components](https://github.com/ChadCalcote/Codezvous/wiki/Components)
 
+- React Components used within project
+
 
 
 [Twitter]: https://twitter.com/
@@ -44,3 +46,5 @@ accessing the database from the backend
 [Frontend Routes]: ./Frontend-Routes
 
 [API Documentation]: ./Api-Documentation
+
+[Components]: ./Components
