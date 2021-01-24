@@ -19,7 +19,7 @@ Endpoints for the `Users` resource:
 - [Log In](#log-in) - `POST /api/auth/login`
 - [Sign Up](#sign-up) - `POST /api/auth/signup`
 - [Log Out](#log-out) - `GET /api/auth/logout`
-- [Authenticate](#retrieve-single-user) - `GET /api/auth`
+- [Authenticate](#authenticate) - `GET /api/auth`
 - [Unauthorized](#retrieve-single-user) - `GET /api/auth/unauthorized`
 - [Retrieve All Users](#retrieve-single-user) - `GET /api/users`
 - [Retrieve Single User](#retrieve-single-user) - `GET /api/users/<int:id>`
@@ -137,24 +137,8 @@ _Returns user specified by id provided in URL_
 
 #### Returns
 
-Returns a [user object](#user-object) if successful, and returns an error
-otherwise.
+Returns a [user object](#user-object).
 
----
-
-### Retrieve Single User
-
-#### `GET /api/users/<int:id>`
-
-#### Path Parameters
-
-| Parameter | Type | Description      | Notes    |
-| :-------- | :--- | :--------------- | :------- |
-| `id`      | `ID` | `id` of the user | required |
-
-#### Returns
-
-Returns a [user object](#user-object)
 
 ---
 
