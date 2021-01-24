@@ -6,7 +6,7 @@ Log In Page
 
 ### API Routes Used
 
-- [`POST /api/session`](./API-Documentation#sign-up)
+- [`POST /api/auth/login`](./API-Documentation#log-in)
 
 ## `/signup`
 
