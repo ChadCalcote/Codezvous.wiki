@@ -44,7 +44,7 @@ delete button
 ### API Routes Used
 
 - [`GET /api/groups/:id`](./API-Documentation#retrieve-a-single-group)
-- [`DELETE /api/groups/:id/`](./API-Documentation#delete-a-group)
+- [`DELETE /api/groups/:id`](./API-Documentation#delete-a-group)
 - [`PUT /api/groups/:id`](./API-Documentation#edit-a-group)
 
 ## `/events`
@@ -58,13 +58,18 @@ Navigation bar, details for all events, create event form
       
 ## `/events/:id`
 
-Navigation bar, details for specified event, event edit form, event
-delete button
+Navigation bar, details for specified event, Event Edit form, Event
+Delete button, RSVP button, Comments Section, Add/Edit Comment Field
 
 ### API Routes Used
 
 - [`GET /api/events/:id`](./API-Documentation#retrieve-a-single-event)
-- [`DELETE /api/events/:id/`](./API-Documentation#delete-an-event)
+- [`DELETE /api/events/:id`](./API-Documentation#delete-an-event)
 - [`PUT /api/events/:id`](./API-Documentation#edit-an-event)
+- [`POST /api/events/:id/rsvps`](./API-Documentation#rsvp-for-an-event)
+- [`DELETE /api/events/:id/rsvps`](./API-Documentation#remove-rsvp-for-an-event)
+- [`POST /api/events/:id/comments`](./API-Documentation#comment-on-an-event)
+- [`DELETE /api/events/:id/comments`](./API-Documentation#remove-comment-for-an-event)
+- [`PUT /api/events/:id/comments`](./API-Documentation#edit-comment-for-an-event)
 
 
