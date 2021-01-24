@@ -1,31 +1,37 @@
-Minimum Viable Product Feature List
+# Minimum Viable Product (MVP) Feature List
 
 ## 1. Hosting on Heroku
 
-- Hosted on a live link that never sleeps
+- Deliver live application to users via hosting service
 
 ## 2. New account creation, login, and guest/demo login
 
-- Users can sign up, sign in, log out
-- Users can use a demo login to try the site
-- Users can't use certain features without logging in (creating chirps & likes)
+- Users can sign up, sign in, and log out on the application
+- Users can use a demo login to test the sites features and services
+- Users can't use certain features without logging in (Joining Groups and RSVPs)
 
-## 3. Chirps
+## 3. Groups and Joining Groups
 
-- Logged in users can create chirps
-- Users can view a list chirps on the homepage
-- Logged in users can edit existing chirps
+- Logged in users can create new groups
+- Logged in users can view and join existing groups
+- Logged in users can leave groups
 
-## 4. Likes
+## 4. Events and RSVPs
+- Logged in users can create new events
+- Logged in users can view a list of upcoming events
+- Logged in users can RSVP to attend events
 
-- Logged in users can 'like' chirps
-- The like count is displayed for each chirp
+## 5. Search 
+- Users can search events by location (e.g. City, State, Zip Code)
+- Users can search events by group name
 
-## 5. Dashboard and Profile
+## 6. Categories 
+- Users can find events by specific categories (e.g. Programming Language, Industry, Frontend/Backend, etc.)
 
-- Users have a public profile of their own chirps
+## 7. Calendar (Group Page) 
+- Group Pages will display a calendar of events specific to that group
 
-## 6. Production README
+## 8. Production README
 
 - Brief explanation of what the app is and does
 - How to start development environment
@@ -35,7 +41,3 @@ Minimum Viable Product Feature List
 - Discussion of two features that show off the team's technical abilities
 - Discussion of both challenges faced and the way the team solved them
 - Code snippets to highlight the best code
-
-## 7. Bonus - Search Users
-
-- Users can search for other users through text to see that user's profile
