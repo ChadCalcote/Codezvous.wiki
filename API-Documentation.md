@@ -77,7 +77,7 @@ _Logs out the current user_
 
 #### Returns
 
-Returns a [success message](#success-message).
+Returns a [logged out](#logged-out-message).
 
 ---
 
@@ -499,6 +499,14 @@ Returns the comment as a [comment object](#comment-object).
 ```json
 {
   "message": "success"
+}
+```
+
+### Logged Out Message
+
+```json
+{
+  "message": "User logged out"
 }
 ```
 
