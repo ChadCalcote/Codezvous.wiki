@@ -26,10 +26,12 @@ accessing the database from the backend
 ## [Frontend Routes]
 - [Frontend Routes](https://github.com/ChadCalcote/Codezvous/wiki/Frontend-Routes)
 
+- Routes that return an HTML page that the user can interact with
+
 ## [Components]
 - [Components](https://github.com/ChadCalcote/Codezvous/wiki/Components)
 
-- Routes that return an HTML page that the user can interact with
+
 
 [Twitter]: https://twitter.com/
 
