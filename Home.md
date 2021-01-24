@@ -6,6 +6,9 @@ An application designed for programmers to get away from their desks and connect
 
 List of features needed for the minimum viable product, MVP
 
+<br> Link: [MVP-Feature-List](https://github.com/ChadCalcote/Codezvous/wiki/MVP-Features-List)
+
+
 ## [User Stories and Acceptance Criteria]
 
 List of user stories for each feature and their respective acceptance criteria
