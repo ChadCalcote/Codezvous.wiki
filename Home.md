@@ -1,4 +1,4 @@
-Welcome to the HaveYouMetJimmy wiki!
+Welcome to the Codezvous Wiki!
 
 An application designed for programmers to get away from their desks and connect with other developers at fun events!
 
