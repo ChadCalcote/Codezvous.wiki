@@ -165,69 +165,73 @@ _Retrieves all the groups_
 
 #### Returns
 
-Returns an array of [chirp object](#chirp-object)s if successful, and returns
+Returns an array of [group object](#group-object)s if successful, and returns
 an error otherwise
 
 ---
 
-### Retrieve a Single Chirp
+### Retrieve a Single Group
 
-Retrieves a single chirp with the specified id
+_Retrieves a single group with the specified id_
 
-#### `GET /api/chirps/:id`
+#### `GET /api/groups/:id`
 
 #### Path Parameters
 
 | Parameter | Type | Description                   | Notes    |
 | :-------- | :--- | :---------------------------- | :------- |
-| `id`      | `ID` | `id` of the chirp to retrieve | required |
+| `id`      | `ID` | `id` of the group to retrieve | required |
 
 #### Returns
 
-Returns a [chirp object](#chirp-object) if successful, and returns an error
+Returns a [group object](#group-object) if successful, and returns an error
 otherwise.
 
 ---
 
-### Create a Chirp
+### Create a Group
 
-Creates a new chirp for the current user, **requires authentication with a
-cookie**
+_Creates a new group_
 
-#### `POST /api/chirps`
+#### `POST /api/groups`
 
 #### Body Parameters
 
-| Parameter |        Type        | Description                               | Notes    |
-| :-------- | :----------------: | :---------------------------------------- | :------- |
-| `body`    | non-empty `string` | message `body` of the chirp being created | required |
+| Parameter        |        Type        | Description                               | Notes    |
+| :--------        | :----------------: | :---------------------------------------- | :------- |
+| `group_name`     |     `string`       | `group_name` of the group being created   | required |
+| `description`    |     `text`         | `description` of the group being created  | required |
+| `location`       |     `string`       | `location` of the group being created     | required |
+| `leader_id`      |     `integer`      | `leader_id` of the group being created    | required |
 
 #### Returns
 
-Returns the created [chirp object](#chirp-object) if successful, and returns an
+Returns the created [group object](#group-object) if successful, and returns an
 error otherwise.
 
 ---
 
-### Edit a Chirp
+### Edit a Group
 
-Edits an existing chirp of the current user, **requires authentication with a
-cookie**
+_Edits an existing group of that the current user is the leader of, **requires authentication with a_
+_cookie**_
 
-#### `PUT /api/chirps/:id`
+#### `PUT /api/groups/:id`
 
 #### Path Parameters
 
 | Parameter | Type | Description               | Notes    |
 | :-------- | :--- | :------------------------ | :------- |
-| `id`      | `ID` | `id` of the chirp to edit | required |
+| `id`      | `ID` | `id` of the group to edit | required |
 
 #### Body Parameters
 
-| Parameter |        Type        | Description                              | Notes    |
-| :-------- | :----------------: | :--------------------------------------- | :------- |
-| `body`    | non-empty `string` | message `body` of the chirp being edited | required |
-
+| Parameter       |        Type        | Description                              | Notes    |
+| :--------       | :----------------: | :--------------------------------------- | :------- |
+| `group_name`    |     `string`       | `group_name` of the group being edited   | required |
+| `description`   |     `text`         | `description` of the group being edited  | required |
+| `location`      |     `string`       | `location` of the group being edited     | required |
+| `leader_id`     |     `integer`      | `leader_id` of the group being edited    | required |
 #### Returns
 
 Returns the edited [chirp object](#chirp-object) if successful, and returns an
