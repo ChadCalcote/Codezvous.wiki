@@ -121,7 +121,7 @@ _Returns all users stored in the database._
 
 #### Returns
 
-Returns an object of all users.
+Returns an array of [user object](#user-object)s.
 
 ---
 
