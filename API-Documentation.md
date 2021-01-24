@@ -165,7 +165,7 @@ _Retrieves all the groups_
 #### Returns
 
 Returns an array of [group object](#group-object)s if successful, and returns
-an error otherwise
+an [errors object](#errors-object) otherwise
 
 ---
 
@@ -183,8 +183,7 @@ _Retrieves a single group with the specified id_
 
 #### Returns
 
-Returns a [group object](#group-object) if successful, and returns an error
-otherwise.
+Returns a [group object](#group-object) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -205,8 +204,7 @@ _Creates a new group_
 
 #### Returns
 
-Returns the created [group object](#group-object) if successful, and returns an
-error otherwise.
+Returns the created [group object](#group-object) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -234,8 +232,7 @@ _cookie**_
 
 #### Returns
 
-Returns the edited [group object](#group-object) if successful, and returns an
-error otherwise.
+Returns the edited [group object](#group-object) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -254,8 +251,7 @@ _cookie**_
 
 #### Returns
 
-Returns a [success message](#success-message) if successful, and returns an
-error otherwise.
+Returns a [success message](#success-message) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -279,8 +275,7 @@ _Retrieves all the events_
 
 #### Returns
 
-Returns an array of [event object](#event-object)s if successful, and returns
-an error otherwise
+Returns an array of [event object](#event-object)s if successful, and returns an [errors object](#errors-object) otherwise
 
 ---
 
@@ -298,8 +293,7 @@ _Retrieves a single event with the specified id_
 
 #### Returns
 
-Returns an [event object](#event-object) if successful, and returns an error
-otherwise.
+Returns an [event object](#event-object) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -322,8 +316,7 @@ _Create a new event_
 
 #### Returns
 
-Returns the created [event object](#event-object) if successful, and returns an
-error otherwise.
+Returns the created [event object](#event-object) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -353,8 +346,7 @@ _cookie**_
 
 #### Returns
 
-Returns the edited [event object](#event-object) if successful, and returns an
-error otherwise.
+Returns the edited [event object](#event-object) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -373,8 +365,7 @@ _cookie**_
 
 #### Returns
 
-Returns a [success message](#success-message) if successful, and returns an
-error otherwise.
+Returns a [success message](#success-message) if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -403,7 +394,7 @@ _has not rsvp'd for yet_
 #### Returns
 
 Returns the rsvp as a [rsvp object](#rsvp-object) with the `attending` key
-set to `true` if successful, and returns an error otherwise.
+set to `true` if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -423,7 +414,7 @@ _has RSVP'd for previously_
 #### Returns
 
 Returns the rsvp as a [rsvp object](#rsvp-object) with the `attending`
-key set to `false` if successful, and returns an error otherwise.
+key set to `false` if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -451,7 +442,7 @@ _Creates a comment from the current user on the specified event_
 
 #### Returns
 
-Returns the comment as a [comment object](#comment-object).
+Returns the comment as a [comment object](#comment-object), and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -469,7 +460,7 @@ _Deletes a Comment from the current user on the specified event_
 
 #### Returns
 
-Returns the comment as a [comment object](#comment-object).
+Returns a [success message](#success-message).
 
 ---
 
