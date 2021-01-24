@@ -514,7 +514,7 @@ Returns the comment as a [comment object](#comment-object).
 
 ```json
 {
-  "errors": 'errors message here'
+  "errors": "errors message here"
 }
 ```
 
