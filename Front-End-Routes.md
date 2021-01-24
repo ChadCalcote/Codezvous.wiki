@@ -10,39 +10,61 @@ Log In Page
 
 ## `/signup`
 
-Sign Up page
+Sign Up Page
 
 ### API Routes Used
 
-- [`POST /api/users`](./API-Documentation#sign-up)
+- [`POST /api/auth/signup`](./API-Documentation#sign-up)
 
 ## `/home`
 
 Authentication required to access
 
-Navigation bar, list of chirps, chirp creation form, chirp edit form, chirp
-delete button, chirp like/unlike button
+Navigation bar, search bar, list of groups, list of events
 
 ### API Routes Used
 
-- [`GET /api/chirps`](./API-Documentation#retrieve-all-chirps)
-- [`POST /api/chirps`](./API-Documentation#create-a-chirp)
-- [`POST /api/chirps/:id/likes`](./API-Documentation#like-a-chirp)
-- [`DELETE /api/chirps/:id/likes`](./API-Documentation#unlike-a-chirp)
-- [`PUT /api/chirps/:id`](./API-Documentation#edit-a-chirp)
-- [`DELETE /api/chirps/:id`](./API-Documentation#delete-a-chirp)
+- [`GET /api/users/:id/groups`](./API-Documentation#retrieve-user-groups)
+- [`GET /api/users/:id/events`](./API-Documentation#retrieve-user-events)
 
-## `/chirps/:id`
+## `/groups`
 
-Authentication required to access
-
-Navigation bar, details for specified chirp, chirp edit form, chirp
-delete button, chirp like/unlike button
+Navigation bar, details for all groups, create group form
 
 ### API Routes Used
 
-- [`GET /api/chirps`](./API-Documentation#retrieve-a-single-chirp)
-- [`POST /api/chirps/:id/likes`](./API-Documentation#like-a-chirp)
-- [`DELETE /api/chirps/:id/likes`](./API-Documentation#unlike-a-chirp)
-- [`PUT /api/chirps/:id`](./API-Documentation#edit-a-chirp)
-- [`DELETE /api/chirps/:id`](./API-Documentation#delete-a-chirp)
+- [`GET /api/groups`](./API-Documentation#retrieve-all-groups)
+- [`POST /api/groups](./API-Documentation#create-a-group)
+      
+## `/groups/:id`
+
+Navigation bar, details for specified group, group edit form, group
+delete button
+
+### API Routes Used
+
+- [`GET /api/groups/:id`](./API-Documentation#retrieve-a-single-group)
+- [`DELETE /api/groups/:id/`](./API-Documentation#delete-a-group)
+- [`PUT /api/groups/:id`](./API-Documentation#edit-a-group)
+
+## `/events`
+
+Navigation bar, details for all events, create event form
+
+### API Routes Used
+
+- [`GET /api/events`](./API-Documentation#retrieve-all-events)
+- [`POST /api/events](./API-Documentation#create-an-event)
+      
+## `/events/:id`
+
+Navigation bar, details for specified event, event edit form, event
+delete button
+
+### API Routes Used
+
+- [`GET /api/events/:id`](./API-Documentation#retrieve-a-single-event)
+- [`DELETE /api/events/:id/`](./API-Documentation#delete-an-event)
+- [`PUT /api/events/:id`](./API-Documentation#edit-an-event)
+
+
