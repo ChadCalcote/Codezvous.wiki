@@ -1,4 +1,4 @@
-The Bluebird API is organized around REST. Our API has predictable resource
+The Codezvous API is organized around REST. The API has predictable resource
 oriented URLs, accepts JSON-encoded request bodies, returns JSON-encoded
 responses, and uses standard HTTP response codes and verbs.
 
@@ -16,10 +16,13 @@ Resources:
 
 Endpoints for the `Users` resource:
 
-- [Log In](#log-in) - `POST /api/session`
-- [Sign Up](#sign-up) - `POST /api/users`
-- [Log Out](#log-out) - `DELETE /api/session`
-- [Retrieve Single User](#retrieve-single-user) - `GET /api/users/:id`
+- [Log In](#log-in) - `POST /api/auth/login`
+- [Sign Up](#sign-up) - `POST /api/auth/signup`
+- [Log Out](#log-out) - `DELETE /api/auth/logout`
+- [Authenticate](#retrieve-single-user) - `GET /api/auth`
+- [Unauthorized](#retrieve-single-user) - `GET /api/auth/unauthorized`
+- [Retrieve All Users](#retrieve-single-user) - `GET /api/users`
+- [Retrieve Single User](#retrieve-single-user) - `GET /api/users/<int:id>`
 
 ---
 
