@@ -31,6 +31,7 @@
 - `leader_id` references `Users` table as a `foreign key`
 - unique constraint on `group_name`
 - SQLAlchemy `Users` `relationship` via `Users_Groups` table
+- SQLAlchemy `Events` `relationship`
   
 ## `Events`
 
@@ -49,6 +50,7 @@
 - `group_id` references `Groups` table as a `foreign key`
 - unique constraint on `event_name`
 - SQLAlchemy `Groups` `relationship`
+- SQLAlchemy `Comments``relationship`
 - SQLAlchemy `Users` `relationship` via `RSVPs` table
 
 ## `RSVPs`
@@ -64,6 +66,8 @@
 
 - `user_id` references `Users` table as a `foreign key`
 - `event_id` references `Events` table as a `foreign key`
+- SQLAlchemy `Users` `relationship`
+- SQLAlchemy `Events` `relationship`
 
 ## `Comments`
 
@@ -78,6 +82,8 @@
 
 - `user_id` references `Users` table as a `foreign key`
 - `event_id` references `Events` table as a `foreign key`
+- SQLAlchemy `Users` `relationship`
+- SQLAlchemy `Events` `relationship`
 
 ## `Users_Groups`
 
@@ -91,3 +97,5 @@
 
 - `user_id` references `Users` table as a `foreign key`
 - `group_id` references `Groups` table as a `foreign key`
+- SQLAlchemy `Users` `relationship`
+- SQLAlchemy `Groups` `relationship`
