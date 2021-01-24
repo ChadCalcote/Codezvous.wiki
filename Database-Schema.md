@@ -1,53 +1,55 @@
-Schema for PostgresQL using Sequelize ORM
+# Schema for PostgresQL using SQLAlchemy ORM
 
 ## `Users`
 
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |
-| `hashedPassword`  | string    | not null                  |
-| `createdAt`       | datetime  | not null                  |
-| `updatedAt`       | datetime  | not null                  |
+| `username`        | string    | not null, unique          |
+| `email`           | string    | not null, unique          |
+| `hashed_password` | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
 
-- unique index on `username`
-- unique index on `email`
-- Sequelize `hasMany` `Chirps` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Chirps` through `Likes` as `LikedChirps` association
+- unique constraint on `username`
+- unique constraint on `email`
+- SQLAlchemy `Groups` `relationship` via `Users_Groups` table
+- SQLAlchemy `Events` `relationship` via `RSVPs` table
   
-## `Chirps`
+## `Groups`
 
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `body`               | string    | not null                       |
-| `authorId`           | integer   | not null, indexed, foreign key |
-| `createdAt`          | datetime  | not null                       |
-| `updatedAt`          | datetime  | not null                       |
+| `group_name`         | string    | not null, unique               |
+| `description`        | text      | not null                       |
+| `location`           | string    | not null                       |
+| `leader_id`          | integer   | not null, foreign key          |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
 
-- `authorId` references `Users` table
-- index on `authorId`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Users` through `Likes` as `LikedUsers` association
+- `leader_id` references `Users` table as a `foreign key`
+- unique constraint on `group_name`
+- SQLAlchemy `Users` `relationship` via `Users_Groups` table
   
-## `Likes`
+## `Events`
 
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `userId`          | integer   | not null, indexed, foreign key |
-| `chirpId`         | integer   | not null, indexed, foreign key |
+| `event_name`      | string    | not null, unique                |
+| `description`     | text      | not null                       |
+| `location`        | string    | not null                       |
+| `group_id`        | integer   | not null, foreign key          |
+| `start_time`      | datetime  | not null                       |
+| `end_time`        | datetime  | not null                       |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
-- `userId` references `Users` table
-- `chirpId` references `Chirps` table
-- unique index on `[chirpId, userId]`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `belongsTo` `Chirps` association
+- `group_id` references `Groups` table as a `foreign key`
+- unique constraint on `event_name`
+- SQLAlchemy `Groups` `relationship`
+- SQLAlchemy `Users` `relationship` via `RSVPs` table
 
 > unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
 the same user more than once.
