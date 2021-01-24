@@ -20,8 +20,8 @@ Endpoints for the `Users` resource:
 - [Sign Up](#sign-up) - `POST /api/auth/signup`
 - [Log Out](#log-out) - `GET /api/auth/logout`
 - [Authenticate](#authenticate) - `GET /api/auth`
-- [Unauthorized](#retrieve-single-user) - `GET /api/auth/unauthorized`
-- [Retrieve All Users](#retrieve-single-user) - `GET /api/users`
+- [Unauthorized](#unauthorized) - `GET /api/auth/unauthorized`
+- [Retrieve All Users](#retrieve-all-users) - `GET /api/users`
 - [Retrieve Single User](#retrieve-single-user) - `GET /api/users/<int:id>`
 
 ---
