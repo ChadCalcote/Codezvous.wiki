@@ -7,8 +7,11 @@ API routes are not user-facing and should only be used by developers.
 Resources:
 
 - [Users](#users)
-- [Chirps](#chirps)
-- [Likes](#likes)
+- [Groups](#groups)
+- [Events](#events)
+- [RSVPs](#rsvps)
+- [Comments](#comments)
+- [Users_Groups](#users_groups)
 
 ---
 
@@ -142,32 +145,23 @@ Returns a [user object](#user-object).
 
 ---
 
-## Chirps
+## Groups
 
-Endpoints for the `Chirps` resource:
+Endpoints for the `Groups` resource:
 
-- [Retrieve All Chirps](#retrieve-all-chirps) - `GET /api/chirps`
-- [Retrieve a Single Chirp](#retrieve-a-single-chirp) - `GET /api/chirps/:id`
-- [Create a Chirp](#create-a-chirp) - `POST /api/chirps`
-- [Edit a Chirp](#edit-a-chirp) - `PUT /api/chirps/:id`
-- [Delete a Chirp](#delete-a-chirp) - `DELETE /api/chirps/:id`
+- [Retrieve All Groups](#retrieve-all-groups) - `GET /api/groups`
+- [Retrieve a Single Group](#retrieve-a-single-group) - `GET /api/groups/:id`
+- [Create a Group](#create-a-group) - `POST /api/groups`
+- [Edit a Group](#edit-a-group) - `PUT /api/groups/:id`
+- [Delete a Group](#delete-a-group) - `DELETE /api/groups/:id`
 
 ---
 
-### Retrieve All Chirps
+### Retrieve All Groups
 
-Retrieves all the chirps
+_Retrieves all the groups_
 
-#### `GET /api/chirps`
-
-#### Query Parameters
-
-Filters
-
-| Parameter | Type     | Description                                                           | Notes                               |
-| :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
-| `limit`   | `number` | `limit` of how many chirps can be retrieved at one time               | optional, default of 20, max of 100 |
-| `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
+#### `GET /api/groups`
 
 #### Returns
 
