@@ -11,7 +11,6 @@ Resources:
 - [Events](#events)
 - [RSVPs](#rsvps)
 - [Comments](#comments)
-- [Users_Groups](#users_groups)
 
 ---
 
