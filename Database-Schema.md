@@ -51,8 +51,16 @@
 - SQLAlchemy `Groups` `relationship`
 - SQLAlchemy `Users` `relationship` via `RSVPs` table
 
-> unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
-the same user more than once.
+## `RSVPs`
 
-> We don't need a separate index for `chirpId` or `userId` because the index
-on `[chirpId, userId]` adds it for us.
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, foreign key          |
+| `event_id`        | integer   | not null, foreign key          |
+| `attending`       | boolean   | not null                       |
+| `createdAt`       | datetime  | not null                       |
+| `updatedAt`       | datetime  | not null                       |
+
+- `user_id` references `Users` table as a `foreign key`
+- `event_id` references `Events` table as a `foreign key`
