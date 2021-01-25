@@ -108,4 +108,4 @@
 - SQLAlchemy `Groups` `relationship`
 
 ## `Visual Representation of Schema`
-![Database schema visual](https://photos.google.com/photo/AF1QipMqEfquMf32do6KtDwsOi93SKqNlLxPhEMNzsXC)
+![Database schema visual](https://photos.app.goo.gl/2C4CkpAAewTHNK9b9)
