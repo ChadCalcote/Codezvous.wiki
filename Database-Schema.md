@@ -23,7 +23,9 @@
 | `id`                 | integer   | not null, primary key          |
 | `group_name`         | string    | not null, unique               |
 | `description`        | text      | not null                       |
-| `location`           | string    | not null                       |
+| `city`               | string    | not null                       |
+| `state`              | string    | not null                       |
+| `zip_code`           | integer   | not null                       |
 | `leader_id`          | integer   | not null, foreign key          |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
@@ -38,12 +40,18 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `event_name`      | string    | not null, unique                |
+| `event_name`      | string    | not null, unique               |
 | `description`     | text      | not null                       |
-| `location`        | string    | not null                       |
+| `address`         | string    | not null                       |
+| `city`            | string    | not null                       |
+| `state`           | string    | not null                       |
+| `zip_code`        | integer   | not null                       |
+| `virtual`         | boolean   | defaultValue=false             |
+| `type`            | string    | not null                       |
+| `status`          | string    | defaultValue='pending'         |
 | `group_id`        | integer   | not null, foreign key          |
-| `start_time`      | datetime  | not null                       |
-| `end_time`        | datetime  | not null                       |
+| `start_time`      | datetime  |                                |
+| `end_time`        | datetime  |                                |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
@@ -60,7 +68,7 @@
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, foreign key          |
 | `event_id`        | integer   | not null, foreign key          |
-| `attending`       | boolean   | not null                       |
+| `attending`       | boolean   | defaultValue=true              |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
@@ -76,7 +84,7 @@
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, foreign key          |
 | `event_id`        | integer   | not null, foreign key          |
-| `description`     | text      | not null                       |
+| `body`            | text      | not null                       |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
