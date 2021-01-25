@@ -68,7 +68,6 @@
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, foreign key          |
 | `event_id`        | integer   | not null, foreign key          |
-| `attending`       | boolean   | defaultValue=true              |
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
