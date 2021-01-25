@@ -35,7 +35,10 @@
 ## 7. Calendar (Group Page) 
 - Group Pages will display a calendar of events specific to that group
 
-## 8. Production README
+## 8. Comments
+- Logged in users can comment on events
+
+## 9. Production README
 
 - Brief explanation of what the app is and does
 - How to start development environment
