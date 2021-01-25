@@ -61,7 +61,7 @@
 - SQLAlchemy `Comments``relationship`
 - SQLAlchemy `Users` `relationship` via `RSVPs` table
 
-## `RSVPs`
+## `RSVPs` (USERS_EVENTS)
 
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
