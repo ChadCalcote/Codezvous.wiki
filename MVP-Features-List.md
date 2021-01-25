@@ -13,17 +13,21 @@
 ## 3. Groups and Joining Groups
 
 - Logged in users can create new groups
-- Logged in users can view and join existing groups
+- All users can view existing groups
+- Logged in users can join existing groups
 - Logged in users can leave groups
 
 ## 4. Events and RSVPs
-- Logged in users can create new events
-- Logged in users can view a list of upcoming events
+- Logged in users that are group leaders can create new events hosted by their group
+- All users can view a list of upcoming events
 - Logged in users can RSVP to attend events
 
 ## 5. Search 
 - Users can search events by location (e.g. City, State, Zip Code)
 - Users can search events by group name
+- Users can search events by event name
+- Users can search for groups by group name
+- Users can search events by date 
 
 ## 6. Categories 
 - Users can find events by specific categories (e.g. Programming Language, Industry, Frontend/Backend, etc.)
