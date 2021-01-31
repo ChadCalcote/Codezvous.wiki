@@ -8,7 +8,7 @@
 
 - Users can sign up, sign in, and log out on the application
 - Users can use a demo login to test the sites features and services
-- Users can't use certain features without logging in (Joining Groups and RSVPs)
+- Users can't use certain features without logging in (Joining Groups and RSVPs) - Future feature
 
 ## 3. Groups and Joining Groups
 
@@ -22,21 +22,22 @@
 - All users can view a list of upcoming events
 - Logged in users can RSVP to attend events
 
-## 5. Search 
+## 5. Comments
+- Logged in users can comment on events
+- Events display a feed of comments
+
+## 6. Search - Future Feature
 - Users can search events by location (e.g. City, State, Zip Code)
 - Users can search events by group name
 - Users can search events by event name
 - Users can search for groups by group name
 - Users can search events by date 
 
-## 6. Categories 
+## 7. Categories - Future Feature
 - Users can find events by specific categories (e.g. Programming Language, Industry, Frontend/Backend, etc.)
 
-## 7. Calendar (Group Page) 
+## 8. Calendar (Group Page) - Future Feature
 - Group Pages will display a calendar of events specific to that group
-
-## 8. Comments
-- Logged in users can comment on events
 
 ## 9. Production README
 
