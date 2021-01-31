@@ -16,9 +16,9 @@ Sign Up Page
 
 - [`POST /api/auth/signup`](./API-Documentation#sign-up)
 
-## `/home`
+## `/`
 
-Authentication required to access
+Authentication not required to access
 
 Navigation bar, search bar, list of groups, list of events
 
@@ -27,15 +27,6 @@ Navigation bar, search bar, list of groups, list of events
 - [`GET /api/users/:id/groups`](./API-Documentation#retrieve-user-groups)
 - [`GET /api/users/:id/events`](./API-Documentation#retrieve-user-events)
 
-## `/groups`
-
-Navigation bar, details for all groups, create group form
-
-### API Routes Used
-
-- [`GET /api/groups`](./API-Documentation#retrieve-all-groups)
-- [`POST /api/groups](./API-Documentation#create-a-group)
-      
 ## `/groups/:id`
 
 Navigation bar, details for specified group, group edit form, group
@@ -47,15 +38,14 @@ delete button
 - [`DELETE /api/groups/:id`](./API-Documentation#delete-a-group)
 - [`PUT /api/groups/:id`](./API-Documentation#edit-a-group)
 
-## `/events`
+## `/create-group`
 
-Navigation bar, details for all events, create event form
+Navigation bar, Create Group form
 
 ### API Routes Used
 
-- [`GET /api/events`](./API-Documentation#retrieve-all-events)
-- [`POST /api/events](./API-Documentation#create-an-event)
-      
+- [`POST /api/groups/create]
+
 ## `/events/:id`
 
 Navigation bar, details for specified event, Event Edit form, Event
@@ -72,4 +62,11 @@ Delete button, RSVP button, Comments Section, Add/Edit Comment Field
 - [`DELETE /api/events/:id/comments`](./API-Documentation#remove-comment-for-an-event)
 - [`PUT /api/events/:id/comments`](./API-Documentation#edit-comment-for-an-event)
 
+## `/create-event`
+
+Navigation bar, Create Event form
+
+### API Routes Used
+
+- [`POST /api/groups/create]
 
