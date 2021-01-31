@@ -5,9 +5,11 @@
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, unique          |
-| `email`           | string    | not null, unique          |
-| `hashed_password` | string    | not null                  |
+| `username`        | string(40)    | not null, unique          |
+| `image_url`       | string(1000)    | not null, unique          |
+| `zip_code`        | string(10)    | not null, unique          |
+| `email`           | string(255)    | not null, unique          |
+| `hashed_password` | string(255)    | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
@@ -21,11 +23,13 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `group_name`         | string    | not null, unique               |
+| `group_name`         | string(100)    | not null, unique               |
 | `description`        | text      | not null                       |
-| `city`               | string    | not null                       |
-| `state`              | string    | not null                       |
+| `city`               | string(50)    | not null                       |
+| `state`              | string(30)    | not null                       |
 | `zip_code`           | integer   | not null                       |
+| `is_active`           | boolean   | not null                       |
+| `image_url`       | string(1000)    | not null, unique          |
 | `leader_id`          | integer   | not null, foreign key          |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
@@ -40,15 +44,16 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `event_name`      | string    | not null, unique               |
+| `event_name`      | string(100)    | not null, unique               |
 | `description`     | text      | not null                       |
-| `address`         | string    | not null                       |
-| `city`            | string    | not null                       |
-| `state`           | string    | not null                       |
+| `address`         | string(100)    | not null                       |
+| `city`            | string(50)    | not null                       |
+| `state`           | string(2)    | not null                       |
 | `zip_code`        | integer   | not null                       |
 | `virtual`         | boolean   | defaultValue=false             |
-| `type`            | string    | not null                       |
-| `status`          | string    | defaultValue='pending'         |
+| `type`            | string(50)    | not null                       |
+| `status`          | string(30)    | defaultValue='pending'         |
+| `image_url`       | string(1000)    | not null, unique          |
 | `group_id`        | integer   | not null, foreign key          |
 | `start_time`      | datetime  |                                |
 | `end_time`        | datetime  |                                |
