@@ -27,7 +27,7 @@ Endpoints for the `Users` resource:
 - [Retrieve Single User](#retrieve-single-user) - `GET /api/users/<int:id>`
 - [Retrieve User Groups](#retrieve-user-groups) - `GET /api/users/<int:id/groups>`
 - [Retrieve User Events](#retrieve-user-events) - `GET /api/users/<int:id/events>`
-
+- [Retrieve User RSVPs](#retrieve-user-rsvps) - `GET /api/users/<int:id/rsvps>`
 ---
 
 ### Log In
@@ -60,9 +60,12 @@ _Creates a new user and logs them into the application_
 
 | Parameter         | Type     | Description                         | Notes                        |
 | :---------------- | :------- | :---------------------------------- | :--------------------------- |
-| `username`        | `string` | Desired `username` of the new user  | required                     |
-| `email`           | `string` | Desired `email` of the new user     | required                     |
+| `username`        | `string40` | Desired `username` of the new user  | required, unique                     |
+| `email`           | `string` | Desired `email` of the new user     | required, unique                    |
 | `password`        | `string` | Desired `password` of the new user  | required                     |
+| `zipcode`        | `string` | Desired `password` of the new user  | required                     |
+| `inage_url`        | `string` | Url path to desired image of the new user  | required                     |
+
 
 #### Returns
 
@@ -182,15 +185,37 @@ Returns an array of [event object](#event-object)s.
 
 ---
 
+### Retrieve User RSVPs
+
+_Returns rsvps specified by user id provided in URL_
+
+#### `GET /api/users/:id/rsvps`
+
+#### Path Parameters
+
+| Parameter | Type | Description      | Notes    |
+| :-------- | :--- | :--------------- | :------- |
+| `id`      | `ID` | `id` of the user | required |
+
+#### Returns
+
+Returns an array of [event object](#event-object)s.
+
+---
+
 ## Groups
 
 Endpoints for the `Groups` resource:
 
 - [Retrieve All Groups](#retrieve-all-groups) - `GET /api/groups`
 - [Retrieve a Single Group](#retrieve-a-single-group) - `GET /api/groups/:id`
+- [Retrieve all events for a Single Group](#retrieve-all-events-for-a-single-group) - `GET /api/groups/:id/events`
+- [Retrieve the leader of a Single Group](#retrieve-the-leader-of-a-single-group) - `GET /api/groups/:id/leader`
+- [Retrieve all members of a Single Group](#retrieve-all-members-of-a-single-group) - `GET /api/groups/:id/members`
 - [Create a Group](#create-a-group) - `POST /api/groups`
 - [Edit a Group](#edit-a-group) - `PUT /api/groups/:id`
 - [Delete a Group](#delete-a-group) - `DELETE /api/groups/:id`
+- [Create a Users_Group](#join-a-group) - `POST /api/groups/new-user`
 
 ---
 
@@ -225,6 +250,63 @@ Returns a [group object](#group-object) if successful, and returns an [errors ob
 
 ---
 
+### Retrieve all Events for a Single Group
+
+_Retrieves an array of all Events associated with a group with the specified id_
+
+#### `GET /api/groups/:id/events`
+
+#### Path Parameters
+
+| Parameter | Type | Description                   | Notes    |
+| :-------- | :--- | :---------------------------- | :------- |
+| `id`      | `ID` | `id` of the group to retrieve | required |
+
+#### Returns
+
+Returns an array of [event object](#event-object)s if successful, and returns
+an [errors object](#errors-object) otherwise
+
+---
+
+### Retrieve the leader for a Single Group
+
+_Retrieves a user object with the user who owns the group with the specified id_
+
+#### `GET /api/groups/:id/leader`
+
+#### Path Parameters
+
+| Parameter | Type | Description                   | Notes    |
+| :-------- | :--- | :---------------------------- | :------- |
+| `id`      | `ID` | `id` of the group to retrieve | required |
+
+#### Returns
+
+Returns a [user object](#user-object)s if successful, and returns
+an [errors object](#errors-object) otherwise
+
+---
+
+### Retrieve all Members for a Single Group
+
+_Retrieves an array of all Members associated with a group with the specified id_
+
+#### `GET /api/groups/:id/members`
+
+#### Path Parameters
+
+| Parameter | Type | Description                   | Notes    |
+| :-------- | :--- | :---------------------------- | :------- |
+| `id`      | `ID` | `id` of the group to retrieve | required |
+
+#### Returns
+
+Returns an array of [user object](#user-object)s if successful, and returns
+an [errors object](#errors-object) otherwise
+
+---
+
 ### Create a Group
 
 _Creates a new group_
@@ -237,7 +319,11 @@ _Creates a new group_
 | :--------        | :----------------: | :---------------------------------------- | :------- |
 | `group_name`     |     `string`       | `group_name` of the group being created   | required |
 | `description`    |     `text`         | `description` of the group being created  | required |
-| `location`       |     `string`       | `location` of the group being created     | required |
+| `city`       |     `string`       | `city` of the group being created     | required |
+| `state`       |     `string`       | `state` of the group being created     | required |
+| `zip_code`       |     `string`       | `zip_code` of the group being created     | required |
+| `is_active`       |     `string`       | `is_active` of the group being created     | required |
+| `image_url`       |     `string`       | `image_url` of the group being created     | required |
 | `leader_id`      |     `integer`      | `leader_id` of the group being created    | required |
 
 #### Returns
@@ -265,8 +351,12 @@ _cookie**_
 | :--------       | :----------------: | :--------------------------------------- | :------- |
 | `group_name`    |     `string`       | `group_name` of the group being edited   | required |
 | `description`   |     `text`         | `description` of the group being edited  | required |
-| `location`      |     `string`       | `location` of the group being edited     | required |
-| `leader_id`     |     `integer`      | `leader_id` of the group being edited    | required |
+| `city`       |     `string`       | `city` of the group being created     | required |
+| `state`       |     `string`       | `state` of the group being created     | required |
+| `zip_code`       |     `string`       | `zip_code` of the group being created     | required |
+| `is_active`       |     `string`       | `is_active` of the group being created     | required |
+| `image_url`       |     `string`       | `image_url` of the group being created     | required |
+| `leader_id`      |     `integer`      | `leader_id` of the group being created    | required |
 
 #### Returns
 
@@ -297,11 +387,15 @@ Returns a [success message](#success-message) if successful, and returns an [err
 
 Endpoints for the `Events` resource:
 
-- [Retrieve All Events](#retrieve-all-events) - `GET /api/events`
-- [Retrieve a Single Event](#retrieve-a-single-event) - `GET /api/events/:id`
-- [Create an Event](#create-an-event) - `POST /api/events`
-- [Edit an Event](#edit-an-event) - `PUT /api/events/:id`
-- [Delete an Event](#delete-an-event) - `DELETE /api/events/:id`
+- `Events`
+  - [Retrieve All Events](#retrieve-all-events) - `GET /api/events`
+  - [Retrieve a Single Event](#retrieve-a-single-event) - `GET /api/events/:id`
+  - [Create an Event](#create-an-event) - `POST /api/events`
+  - [Edit an Event](#edit-an-event) - `PUT /api/events/:id`
+  - [Delete an Event](#delete-an-event) - `DELETE /api/events/:id`
+- `Comments`
+  - [Retrieve all Comments for a Single Event](#retrieve-all-comments-for-a-single-event) - `GET /api/events/:id/comments`
+  - [Create a Comment](#create-a-comment) - `POST /api/events/comments`
 
 ---
 
@@ -347,7 +441,13 @@ _Create a new event_
 | :--------        | :----------------: | :---------------------------------------- | :------- |
 | `event_name`     |     `string`       | `event_name` of the event being created   | required |
 | `description`    |     `text`         | `description` of the event being created  | required |
-| `location`       |     `string`       | `location` of the event being created     | required |
+| `city`       |     `string`       | `city` of the event being created     | required |
+| `state`       |     `string`       | `state` of the event being created     | required |
+| `zip_code`       |     `string`       | `zip_code` of the event being created     | required |
+| `virtual`       |     `string`       | `virtual` of the event being created     | required |
+| `type`       |     `string`       | `type` of the event being created     | required |
+| `status`       |     `string`       | `status` of the event being created     | required |
+| `image_url`       |     `string`       | `image_url` of the event being created     | required |
 | `group_id`       |     `integer`      | `group_id` of the event being created     | required |
 | `start_time`     |     `datetime`     | `start_time` of the event being created   | required |
 | `end_time`       |     `datetime`     | `end_time` of the event being created     | required |
@@ -373,11 +473,17 @@ _cookie**_
 
 #### Body Parameters
 
-| Parameter       |        Type        | Description                              | Notes    |
-| :--------       | :----------------: | :--------------------------------------- | :------- |
+| Parameter        |        Type        | Description                               | Notes    |
+| :--------        | :----------------: | :---------------------------------------- | :------- |
 | `event_name`     |     `string`       | `event_name` of the event being created   | required |
 | `description`    |     `text`         | `description` of the event being created  | required |
-| `location`       |     `string`       | `location` of the event being created     | required |
+| `city`       |     `string`       | `city` of the event being created     | required |
+| `state`       |     `string`       | `state` of the event being created     | required |
+| `zip_code`       |     `string`       | `zip_code` of the event being created     | required |
+| `virtual`       |     `string`       | `virtual` of the event being created     | required |
+| `type`       |     `string`       | `type` of the event being created     | required |
+| `status`       |     `string`       | `status` of the event being created     | required |
+| `image_url`       |     `string`       | `image_url` of the event being created     | required |
 | `group_id`       |     `integer`      | `group_id` of the event being created     | required |
 | `start_time`     |     `datetime`     | `start_time` of the event being created   | required |
 | `end_time`       |     `datetime`     | `end_time` of the event being created     | required |
@@ -411,8 +517,21 @@ Returns a [success message](#success-message) if successful, and returns an [err
 
 Endpoints for the `RSVPs` resource:
 
+- [Retrieve all users attending an event](#retrieve-all-users-attending-an-event) - `GET /api/events/:id/attendees`
 - [RSVP for an Event](#rsvp-for-an-event) - `POST /api/events/:id/rsvps`
 - [Remove RSVP for an Event](#remove-rsvp-for-an-event) - `DELETE /api/events/:id/rsvps`
+
+---
+
+### Retrieve all users attending an event
+
+_Returns rsvps for all users attending an event_
+
+#### `GET /api/events/:id/attendees`
+
+#### Returns
+
+Returns an array of [rsvp object](#rsvp-object)s if successful, and returns an [errors object](#errors-object) otherwise.
 
 ---
 
@@ -460,7 +579,7 @@ key set to `false` if successful, and returns an [errors object](#errors-object)
 
 Endpoints for the `Comments` resource:
 
-- [Comment on an Event](#comment-on-an-event) - `POST /api/events/:id/comments`
+- [Create a Comment for an Event](#create-a-comment-for-an-event) - `POST /api/events/:id/comments`
 - [Remove Comment for an Event](#remove-comment-for-an-event) - `DELETE /api/events/:id/comments`
 - [Edit a Comment for an Event](#edit-a-comment-for-an-event) - `PUT /api/events/:id/comments`
 
@@ -553,9 +672,13 @@ Returns a [success message](#success-message).
 ```json
 {
   "id": 41,
-  "group_name": "Young Coders of Columbus",
-  "description": "We are a group of 25-35 year olds that represent the future of the tech industry of Columbus, Ohio.",
-  "location": "480 E Broad St, Columbus, OH 43215",
+  "group_name": "Super Duper Javascript Group of Austin",
+  "description": "We are passionate about Javascript and coming together as a group!",
+  "city": "Austin",
+  "state": "TX",
+  "zip_code": 78704,
+  "is_active": "active", 
+  "image_url": "https://picsum.photos/id/{img_num}/600/337",
   "leader_id": 1,
   "createdAt": "2020-10-18T20:26:34.256Z",
   "updatedAt": "2020-10-18T20:26:34.256Z",
@@ -569,8 +692,12 @@ Returns a [success message](#success-message).
   "id": 23,
   "event_name": "Showing of The Social Network",
   "description": "Come join us to watch The Social Network starring Jesse Eisenberg depicting Mark Zuckerberg and the triumphs and trials of starting Facebook",
-  "location": "275 Easton Town Center, Columbus, OH 43219",
+  "address": "275 Easton Town Center",
+  "city": "Austin",
+  "state": "TX",
+  "zip_code": 78704,
   "group_id": 41,
+  "type": "Workshop",
   "start_time": "2021-04-12 12:05:00",
   "end_time": "2021-04-12 14:50:00",
   "createdAt": "2020-10-18T20:26:34.256Z",
