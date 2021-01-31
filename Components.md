@@ -1,6 +1,6 @@
 All Front End React Components
 
-## Splash Page "/"
+## Home Page "/"
 ### Contains:
 * Logo
 * Log in link
