@@ -11,16 +11,12 @@ a form**, so that I can **access my private information**.
   - User will login via `/login` route
 - Where should the user be redirected after login?
   - User will be redirected to the `/` homepage
-- Will we allow OAuth authentication via a third party?
-  - Not yet -- maybe in a future story
 - What happens if the user doesn't exist yet?
-  - Display the message ```Invalid Login :( please try again.```
+  - Display the message ```Invalid Login please try again.```
 - What happens if the user enters the wrong password?
-  - Display the message ```Invalid Login :( please try again.```
-- Should this story include allowing a user to reset their password?
-  - Not yet -- maybe in a future story
+  - Display the message ```Invalid Login please try again.```
 - Should logging in use session-based or use token-based authentication?
-  - We will use token-based auth for now
+  - We will use session auth
 
 ### Acceptance Criteria
 
