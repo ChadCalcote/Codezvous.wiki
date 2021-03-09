@@ -10,8 +10,6 @@
 | `zip_code`        | string(10)    | not null, unique          |
 | `email`           | string(255)    | not null, unique          |
 | `hashed_password` | string(255)    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
 
 - unique constraint on `username`
 - unique constraint on `email`
@@ -31,8 +29,6 @@
 | `is_active`           | boolean   | not null                       |
 | `image_url`       | string(1000)    | not null, unique          |
 | `leader_id`          | integer   | not null, foreign key          |
-| `created_at`         | datetime  | not null                       |
-| `updated_at`         | datetime  | not null                       |
 
 - `leader_id` references `Users` table as a `foreign key`
 - unique constraint on `group_name`
@@ -57,8 +53,6 @@
 | `group_id`        | integer   | not null, foreign key          |
 | `start_time`      | datetime  |                                |
 | `end_time`        | datetime  |                                |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
 
 - `group_id` references `Groups` table as a `foreign key`
 - unique constraint on `event_name`
@@ -73,8 +67,6 @@
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, foreign key          |
 | `event_id`        | integer   | not null, foreign key          |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
 
 - `user_id` references `Users` table as a `foreign key`
 - `event_id` references `Events` table as a `foreign key`
@@ -89,8 +81,6 @@
 | `user_id`         | integer   | not null, foreign key          |
 | `event_id`        | integer   | not null, foreign key          |
 | `body`            | text      | not null                       |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
 
 - `user_id` references `Users` table as a `foreign key`
 - `event_id` references `Events` table as a `foreign key`
@@ -104,8 +94,6 @@
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, foreign key          |
 | `group_id`        | integer   | not null, foreign key          |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
 
 - `user_id` references `Users` table as a `foreign key`
 - `group_id` references `Groups` table as a `foreign key`
